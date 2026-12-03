@@ -139,8 +139,15 @@
   {
     "week": 13,
     "date": "Sunday, December 6",
-    "time": "TBD",
-    "announced": false
+    "time": "3:05 PM CT",
+    "announced": true,
+    "away": "Philadelphia Eagles",
+    "awayAbbr": "PHI",
+    "home": "Arizona Cardinals",
+    "homeAbbr": "ARI",
+    "kickoff": "2026-12-06T15:05:00-06:00",
+    "source": "User-confirmed matchup",
+    "manualOverride": true
   },
   {
     "week": 14,

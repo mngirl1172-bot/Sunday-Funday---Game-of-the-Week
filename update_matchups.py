@@ -187,6 +187,8 @@ def main():
         if kickoff <= now:
             locked.append(game['week'])
             print(f"Week {game['week']}: preserving historical board")
+        elif game.get('manualOverride'):
+            print(f"Week {game['week']}: preserving user-confirmed matchup")
         else:
             active.append(game)
     def prepare(week):

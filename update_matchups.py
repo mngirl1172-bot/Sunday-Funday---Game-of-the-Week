@@ -136,6 +136,20 @@ def featured_fallback(week, events):
         raise ValueError('Multiple lead FOX matchups found in fallback source')
     return (matches[0], url) if matches else None
 
+def market_featured(week, events):
+    """Require confirmation for competing Sunday late FOX broadcasts."""
+    candidates = []
+    for event in events:
+        kickoff = datetime.fromisoformat(event['date'].replace('Z', '+00:00')).astimezone(CT)
+        if is_fox(event) and kickoff.weekday() == 6 and 15 <= kickoff.hour < 18:
+            candidates.append(event)
+    if len(candidates) > 1:
+        names = [' at '.join(t['displayName'] for t in team_pair(e)) for e in candidates]
+        raise ValueError('Las Vegas FOX market confirmation required: ' + '; '.join(names))
+    if len(candidates) == 1:
+        return candidates[0], 'ESPN FOX Sunday late window'
+    return featured(week, events) or featured_fallback(week, events)
+
 def apply_event(game, event, source=None):
     away, home = team_pair(event)
     kickoff = datetime.fromisoformat(event['date'].replace('Z', '+00:00')).astimezone(CT)
@@ -178,7 +192,7 @@ def main():
     def prepare(week):
         try:
             events = scoreboard(week)
-            return events, featured(week, events) or featured_fallback(week, events), None
+            return events, market_featured(week, events), None
         except Exception as exc:
             return None, None, exc
     with ThreadPoolExecutor(max_workers=4) as pool:
